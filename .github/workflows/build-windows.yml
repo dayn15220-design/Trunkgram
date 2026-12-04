@@ -9,20 +9,8 @@ jobs:
   build:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
-        with:
-          path: tdesktop
-      - uses: msys2-org/setup-msys2@v2
-        with:
-          msystem: MINGW64
-          update: true
-          install: >-
-            git
-            make
-            mingw-w64-x86_64-cmake
-            mingw-w64-x86_64-ninja
-      - name: tool versions
-        shell: msys2 {0}
-        run: |
-          cmake --version
-          g++ --version | head -1
+      - run: echo "job started OK"
+      - name: install msys2
+        run: choco install msys2 --no-progress -y
+      - name: check bash
+        run: C:\tools\msys64\usr\bin\bash.exe -lc "uname -a && pacman --version | head -1"
