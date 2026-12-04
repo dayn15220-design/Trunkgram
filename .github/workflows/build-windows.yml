@@ -17,11 +17,11 @@ jobs:
         run: choco install msys2 --no-progress -y
       - name: submodules
         run: |
-          $src = $(C:\tools\msys64\usr\bin\cygpath.exe -u $env:GITHUB_WORKSPACE)
+          $src = ($(C:\tools\msys64\usr\bin\cygpath.exe -u $env:GITHUB_WORKSPACE)).Trim()
           C:\tools\msys64\usr\bin\bash.exe -lc "cd '$src/tdesktop' && git submodule update --init --recursive --depth=1 --jobs 8"
       - name: deps
         run: |
-          $src = $(C:\tools\msys64\usr\bin\cygpath.exe -u $env:GITHUB_WORKSPACE)
+          $src = ($(C:\tools\msys64\usr\bin\cygpath.exe -u $env:GITHUB_WORKSPACE)).Trim()
           C:\tools\msys64\usr\bin\bash.exe -lc "cd '$src/tdesktop' && pacman -Sy --noconfirm --needed --noprogressbar \
             mingw-w64-x86_64-cmake \
             mingw-w64-x86_64-ninja \
@@ -44,7 +44,7 @@ jobs:
             mingw-w64-x86_64-libva"
       - name: configure
         run: |
-          $src = $(C:\tools\msys64\usr\bin\cygpath.exe -u $env:GITHUB_WORKSPACE)
+          $src = ($(C:\tools\msys64\usr\bin\cygpath.exe -u $env:GITHUB_WORKSPACE)).Trim()
           C:\tools\msys64\usr\bin\bash.exe -lc "cd '$src/tdesktop' && \
             cmake -B out -S . -G Ninja \
             -DCMAKE_BUILD_TYPE=Release \
@@ -54,7 +54,7 @@ jobs:
             -D TDESKTOP_DISABLE_CRASH_REPORTS=ON"
       - name: build
         run: |
-          $src = $(C:\tools\msys64\usr\bin\cygpath.exe -u $env:GITHUB_WORKSPACE)
+          $src = ($(C:\tools\msys64\usr\bin\cygpath.exe -u $env:GITHUB_WORKSPACE)).Trim()
           C:\tools\msys64\usr\bin\bash.exe -lc "cd '$src/tdesktop' && cmake --build out --config Release -j $(nproc)"
       - name: package
         run: |
