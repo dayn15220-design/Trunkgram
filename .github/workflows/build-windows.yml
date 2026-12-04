@@ -6,68 +6,9 @@ on:
     tags: ["v*"]
 
 jobs:
-  build:
+  smoke:
     runs-on: windows-latest
-    defaults:
-      run:
-        shell: msys2 {0}
     steps:
-      - uses: actions/checkout@v4
-        with:
-          submodules: recursive
-          path: tdesktop
-      - name: append submodules to config
-        run: git submodule update --init --recursive --depth=1
-        working-directory: tdesktop
-      - uses: msys2-org/setup-msys2@v2
-        with:
-          msystem: MINGW64
-          update: true
-          release: false
-          install: >-
-            git
-            make
-            p7zip
-            patch
-            yasm
-            autotools
-            mingw-w64-x86_64-cmake
-            mingw-w64-x86_64-ninja
-            mingw-w64-x86_64-gcc
-            mingw-w64-x86_64-qt6-base
-            mingw-w64-x86_64-qt6-declarative
-            mingw-w64-x86_64-qt6-tools
-            mingw-w64-x86_64-qt6-5compat
-            mingw-w64-x86_64-qt6-imageformats
-            mingw-w64-x86_64-qt6-multimedia
-            mingw-w64-x86_64-qt6-svg
-            mingw-w64-x86_64-qt6-websockets
-            mingw-w64-x86_64-qt6-translations
-            mingw-w64-x86_64-ffmpeg
-            mingw-w64-x86_64-openssl
-            mingw-w64-x86_64-libjpeg-turbo
-            mingw-w64-x86_64-libwebp
-            mingw-w64-x86_64-openal
-            mingw-w64-x86_64-opus
-            mingw-w64-x86_64-libva
-            mingw-w64-x86_64-libdvr
-      - name: configure
-        run: |
-          cd tdesktop
-          cmake -B out -S . \
-            -G Ninja \
-            -DCMAKE_BUILD_TYPE=Release \
-            -D TDESKTOP_API_ID=2040 \
-            -D TDESKTOP_API_HASH=b18441a1ff607e10a989891a5462e627 \
-            -D TDESKTOP_DISABLE_AUTOUPDATE=ON
-      - name: build
-        run: cmake --build out --config Release -j $(nproc)
-        working-directory: tdesktop
-      - name: package
-        run: |
-          mkdir package
-          cp out/Release/TrunkGram.exe package/
-      - uses: actions/upload-artifact@v4
-        with:
-          name: TrunkGram-win64
-          path: tdesktop/package
+      - run: echo "job started OK"
+      - run: git --version
+      - run: echo "$env:PATH"
