@@ -32,8 +32,13 @@ base::Timer &workerTimer() {
 
 void markAsOnline(not_null<Main::Session*> session) {
 	state[session->userId().bare] = true;
+	// TrunkGram: гасим онлайн мгновенно после действия, без 3с окна
+	// и без сброса таймера во время активной переписки.
 	workerTimer().cancel();
-	workerTimer().callEach(3000);
+	runOnce();
+	if (!Core::Quitting()) {
+		workerTimer().callEach(3000);
+	}
 }
 
 void lateInit() {

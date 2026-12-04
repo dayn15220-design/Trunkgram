@@ -2076,7 +2076,16 @@ void Updates::feedUpdate(const MTPUpdate &update) {
 	case mtpc_updateUserStatus: {
 		const auto &d = update.c_updateUserStatus();
 		if (const auto user = session().data().userLoaded(d.vuser_id())) {
-			const auto now = LastseenFromMTP(d.vstatus(), user->lastseen());
+			const auto isSelf = (UserId(d.vuser_id()) == session().userId());
+			// TrunkGram: in ghost mode never show our own online echo.
+			const auto hideSelfOnline = isSelf
+				&& !AyuSettings::ghost(_session).sendOnlinePackets();
+			auto now = LastseenFromMTP(d.vstatus(), user->lastseen());
+			if (hideSelfOnline
+				&& d.vstatus().type() == mtpc_userStatusOnline) {
+				now = Data::LastseenStatus::OnlineTill(
+					base::unixtime::now() - 30);
+			}
 			if (user->updateLastseen(now)) {
 				session().changes().peerUpdated(
 					user,
