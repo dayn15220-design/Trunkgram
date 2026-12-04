@@ -55,11 +55,11 @@ jobs:
       - name: build
         run: |
           $src = ($(C:\tools\msys64\usr\bin\cygpath.exe -u $env:GITHUB_WORKSPACE)).Trim()
-          C:\tools\msys64\usr\bin\bash.exe -lc "cd '$src/tdesktop' && cmake --build out --config Release -j $(nproc)"
+          C:\tools\msys64\usr\bin\bash.exe -lc "cd '$src/tdesktop' && cmake --build out --config Release -j 8"
       - name: package
         run: |
           mkdir -Force tdesktop/package
-          Copy-Item tdesktop/out/Release/TrunkGram.exe tdesktop/package/
+          Copy-Item tdesktop/out/Release/AyuGram.exe tdesktop/package/
       - uses: actions/upload-artifact@v4
         with:
           name: TrunkGram-win64
