@@ -46,6 +46,12 @@ class WallPaper;
 
 [[nodiscard]] uint8 DecideColorIndex(PeerId peerId);
 
+// TrunkGram: local-only peer name color overrides (visual for self only).
+[[nodiscard]] std::optional<uint8> LocalPeerColorOverride(PeerId id);
+void SetLocalPeerColorOverride(PeerId id, uint8 index);
+void RemoveLocalPeerColorOverride(PeerId id);
+void ApplyLocalPeerColors(const std::unordered_map<int64, int> &map);
+
 // Must be used only for PeerColor-s.
 [[nodiscard]] PeerId FakePeerIdForJustName(const QString &name);
 
@@ -228,6 +234,9 @@ public:
 	[[nodiscard]] Main::Account &account() const;
 
 	[[nodiscard]] uint8 colorIndex() const {
+		if (const auto override = Data::LocalPeerColorOverride(id)) {
+			return *override;
+		}
 		return _colorIndex;
 	}
 	[[nodiscard]] auto colorCollectible() const

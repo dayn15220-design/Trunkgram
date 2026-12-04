@@ -97,6 +97,33 @@ using UpdateFlag = Data::PeerUpdate::Flag;
 
 namespace Data {
 
+namespace {
+std::unordered_map<uint64, uint8> LocalPeerColorMap;
+} // namespace
+
+std::optional<uint8> LocalPeerColorOverride(PeerId id) {
+	const auto it = LocalPeerColorMap.find(id.value);
+	if (it != LocalPeerColorMap.end()) {
+		return it->second;
+	}
+	return std::nullopt;
+}
+
+void SetLocalPeerColorOverride(PeerId id, uint8 index) {
+	LocalPeerColorMap[id.value] = index % Ui::kColorIndexCount;
+}
+
+void RemoveLocalPeerColorOverride(PeerId id) {
+	LocalPeerColorMap.erase(id.value);
+}
+
+void ApplyLocalPeerColors(const std::unordered_map<int64, int> &map) {
+	LocalPeerColorMap.clear();
+	for (const auto &[key, index] : map) {
+		LocalPeerColorMap[uint64(key)] = uint8(index) % Ui::kColorIndexCount;
+	}
+}
+
 uint8 DecideColorIndex(PeerId peerId) {
 	return Ui::DecideColorIndex(peerId.value & PeerId::kChatTypeMask);
 }

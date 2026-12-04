@@ -62,6 +62,10 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 
 // AyuGram includes
 #include "ayu/ui/ayu_logo.h"
+#include "ayu/ui/trunk_snow_overlay.h"
+#include "ayu/ui/trunk_input_filter.h"
+#include "ayu/ui/trunk_sounds.h"
+#include "ayu/ayu_settings.h"
 
 
 namespace Window {
@@ -475,6 +479,20 @@ MainWindow::MainWindow(not_null<Controller*> controller)
 			updateControlsGeometry();
 		}, _screenReaderBar->lifetime());
 	}
+
+	// TrunkGram: New Year snow overlay + click sounds (local visual only).
+	_trunkSnow = new ::AyuUi::TrunkSnowOverlay(body());
+	::AyuUi::GlobalSnowOverlay = _trunkSnow;
+	body()->sizeValue(
+	) | rpl::on_next([=](QSize size) {
+		if (_trunkSnow) {
+			_trunkSnow->setGeometry(0, 0, size.width(), size.height());
+		}
+	}, lifetime());
+	_trunkSnow->setEnabled(AyuSettings::getInstance().newYearMode());
+	TrunkSound::setEnabled(AyuSettings::getInstance().clickSoundsEnabled());
+	QApplication::instance()->installEventFilter(
+		new ::AyuUi::TrunkInputFilter(_trunkSnow));
 
 	Shortcuts::Listen(this);
 }
@@ -921,7 +939,7 @@ void MainWindow::updateTitle() {
 		: Dialogs::Key();
 	const auto thread = key ? key.thread() : nullptr;
 	if (!thread) {
-		setTitle((user.isEmpty() ? u"AyuGram"_q : user) + added + suffix);
+		setTitle((user.isEmpty() ? u"TrunkGram"_q : user) + added + suffix);
 		return;
 	}
 	const auto history = thread->owningHistory();

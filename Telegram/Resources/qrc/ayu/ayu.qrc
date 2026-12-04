@@ -8,6 +8,13 @@
         <file alias="art/ayu/chibi/app_icon.ico">../../art/ayu/chibi/app_icon.ico</file>
         <file alias="art/ayu/chibi2/app.png">../../art/ayu/chibi2/app.png</file>
         <file alias="art/ayu/chibi2/app_icon.ico">../../art/ayu/chibi2/app_icon.ico</file>
+        <file alias="art/ayu/default/app.png">../../art/ayu/default/app.png</file>
+        <file alias="themes/noir.tdesktop-theme">../../themes/noir.tdesktop-theme</file>
+        <file alias="sounds/click.wav">../../sounds/click.wav</file>
+        <file alias="themes/graphite.tdesktop-theme">../../themes/graphite.tdesktop-theme</file>
+        <file alias="themes/contrast.tdesktop-theme">../../themes/contrast.tdesktop-theme</file>
+        <file alias="themes/snow.tdesktop-theme">../../themes/snow.tdesktop-theme</file>
+        <file alias="themes/winter.tdesktop-theme">../../themes/winter.tdesktop-theme</file>
         <file alias="art/ayu/default/app.svg">../../art/ayu/default/app.svg</file>
         <file alias="art/ayu/default/app_icon.ico">../../art/ayu/default/app_icon.ico</file>
         <file alias="art/ayu/discord/app.svg">../../art/ayu/discord/app.svg</file>

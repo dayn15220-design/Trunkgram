@@ -42,7 +42,7 @@ chmod +x /usr/local/bin/pkg-config
 
 CMAKE_ROOT="$(cmake --system-information | sed -n 's/^CMAKE_ROOT "\([^"]*\)"$/\1/p')"
 test -n "$CMAKE_ROOT"
-sed -i '/CMAKE_${lang}_FLAGS_DEBUG_INIT/s/")/ -O0 {% if LTO %}-fno-lto -fno-use-linker-plugin{% endif %}")/' "$CMAKE_ROOT/Modules/Compiler/GNU.cmake"
+sed -i '/CMAKE_${lang}_FLAGS_DEBUG_INIT/s/")/ -O0 -fno-lto -fno-use-linker-plugin")/' "$CMAKE_ROOT/Modules/Compiler/GNU.cmake"
 for i in EXE SHARED MODULE; do
 	sed -i '1i string(APPEND CMAKE_'$i'_LINKER_FLAGS_DEBUG_INIT " -fuse-ld=lld")' "$CMAKE_ROOT/Modules/CMakeCommonLanguageInclude.cmake"
 done
@@ -66,7 +66,7 @@ ENV CXX="ccache g++"
 ENV AR=gcc-ar
 ENV RANLIB=gcc-ranlib
 ENV NM=gcc-nm
-ENV CFLAGS='{% if DEBUG %}-g -gdwarf64 -gz{% endif %} {% if MINSIZE %}-Os{% else %}-O3{% endif %} {% if LTO %}-flto=auto -ffat-lto-objects{% endif %} -pipe -fPIC -fno-strict-aliasing -fexceptions -fasynchronous-unwind-tables -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fhardened -Wno-hardened'
+ENV CFLAGS=' -O3 -flto=auto -ffat-lto-objects -pipe -fPIC -fno-strict-aliasing -fexceptions -fasynchronous-unwind-tables -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fhardened -Wno-hardened'
 ENV CXXFLAGS=$CFLAGS
 ENV LDFLAGS='-static-libstdc++ -static-libgcc -static-libasan -pthread -Wl,--push-state,--no-as-needed,-ldl,--pop-state -Wl,--as-needed -Wl,-z,muldefs'
 
@@ -77,7 +77,7 @@ ENV CCACHE_MAXSIZE=20G
 
 ENV CMAKE_GENERATOR=Ninja
 ENV CMAKE_BUILD_TYPE=None
-ENV CMAKE_BUILD_PARALLEL_LEVEL='{{ JOBS }}'
+ENV CMAKE_BUILD_PARALLEL_LEVEL='6'
 
 ENV SOURCE_DATE_EPOCH=1
 
@@ -660,9 +660,6 @@ cd FFmpeg
 	--disable-network \
 	--disable-autodetect \
 	--disable-everything \
-{%- if MINSIZE %}
-	--enable-small \
-{%- endif %}
 	--enable-libdav1d \
 	--enable-libopenh264 \
 	--enable-libopus \
@@ -891,9 +888,6 @@ cmake -B build . \
 	-DCMAKE_INSTALL_PREFIX=/usr/local \
 	-DBUILD_SHARED_LIBS=OFF \
 	-DBUILD_WITH_PCH=OFF \
-{%- if ASAN %}
-	-DFEATURE_sanitize_address=ON \
-{%- endif %}
 	-DQT_QPA_PLATFORMS="wayland;xcb" \
 	-DINPUT_libpng=qt \
 	-DINPUT_harfbuzz=qt \

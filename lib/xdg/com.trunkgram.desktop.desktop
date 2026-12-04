@@ -1,11 +1,11 @@
 [Desktop Entry]
-Name=AyuGram Desktop
-Comment=Desktop version of AyuGram - ToS breaking Telegram client
-TryExec=AyuGram
-Exec=env DESKTOPINTEGRATION=1 AyuGram -- %U
-Icon=com.ayugram.desktop
+Name=TrunkGram
+Comment=TrunkGram - custom Telegram Desktop build based on AyuGram
+TryExec=TrunkGram
+Exec=env DESKTOPINTEGRATION=1 TrunkGram -- %U
+Icon=com.trunkgram.desktop
 Terminal=false
-StartupWMClass=AyuGram
+StartupWMClass=TrunkGram
 Type=Application
 Categories=Chat;Network;InstantMessaging;Qt;
 MimeType=x-scheme-handler/tg;x-scheme-handler/tonsite;
@@ -17,6 +17,6 @@ X-GNOME-UsesNotifications=true
 X-GNOME-SingleWindow=true
 
 [Desktop Action quit]
-Exec=AyuGram -quit
+Exec=TrunkGram -quit
 Name=Quit AyuGram
 Icon=application-exit

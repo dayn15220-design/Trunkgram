@@ -181,6 +181,12 @@ void AyuLanguage::applyLanguageJson(QJsonDocument doc) {
 		auto key = qsl("ayu_") + brokenKey;
 		auto val = json.value(brokenKey).toString().replace(qsl("&amp;"), qsl("&"));
 
+		// TrunkGram: rebrand upstream strings in loaded language packs.
+		val = val
+			.replace(qsl("AyuGram"), qsl("TrunkGram"))
+			.replace(qsl("Ayugram"), qsl("TrunkGram"))
+			.replace(qsl("АюГрам"), qsl("TrunkGram"));
+
 		if (key.endsWith("_Android")) {
 			continue;
 		}

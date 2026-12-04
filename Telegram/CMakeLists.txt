@@ -160,6 +160,16 @@ set(ayugram_files
         ayu/ui/settings/settings_filters.cpp
         ayu/ui/settings/settings_filters.h
         ayu/ui/settings/settings_main.cpp
+        ayu/ui/settings/settings_trunk_features.cpp
+        ayu/ui/settings/settings_trunk_features.h
+        ayu/ui/trunk_input_filter.cpp
+        ayu/ui/trunk_input_filter.h
+        ayu/ui/trunk_snow_overlay.cpp
+        ayu/ui/trunk_snow_overlay.h
+        ayu/ui/trunk_sounds.cpp
+        ayu/ui/trunk_sounds.h
+        ayu/ui/settings/settings_trunk_about.cpp
+        ayu/ui/settings/settings_trunk_about.h
         ayu/ui/settings/settings_main.h
         ayu/ui/settings/settings_other.cpp
         ayu/ui/settings/settings_other.h

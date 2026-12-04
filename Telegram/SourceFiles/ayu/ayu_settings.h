@@ -265,6 +265,26 @@ public:
 	[[nodiscard]] bool isShadowBanned(const int64 id) const { return _shadowBanIds.contains(id); }
 	[[nodiscard]] const std::unordered_set<int64> &shadowBanIds() const { return _shadowBanIds; }
 
+	// TrunkGram: local-only peer name colors (visual for self only).
+	[[nodiscard]] bool localPeerColorsEnabled() const { return _localPeerColorsEnabled.current(); }
+	void setLocalPeerColorsEnabled(bool val);
+	[[nodiscard]] std::optional<int> peerColorOverride(const int64 id) const {
+		const auto it = _peerColorOverrides.find(id);
+		if (it != _peerColorOverrides.end()) return it->second;
+		return std::nullopt;
+	}
+	[[nodiscard]] const std::unordered_map<int64, int> &peerColorOverrides() const { return _peerColorOverrides; }
+	void setPeerColorOverride(const int64 id, int index);
+	void removePeerColorOverride(const int64 id);
+	[[nodiscard]] bool localColorsWarnShown() const { return _localColorsWarnShown; }
+	void setLocalColorsWarnShown(bool val);
+
+	// TrunkGram: New Year snow overlay and UI click sounds (local only).
+	[[nodiscard]] bool newYearMode() const { return _newYearMode.current(); }
+	void setNewYearMode(bool val);
+	[[nodiscard]] bool clickSoundsEnabled() const { return _clickSoundsEnabled.current(); }
+	void setClickSoundsEnabled(bool val);
+
 	void validate();
 
 	[[nodiscard]] bool saveDeletedMessages() const { return _saveDeletedMessages.current(); }
@@ -628,6 +648,11 @@ private:
 	rpl::variable<bool> _saveMessagesHistory = true;
 	rpl::variable<bool> _saveForBots = false;
 	std::unordered_set<int64> _shadowBanIds;
+	rpl::variable<bool> _localPeerColorsEnabled = true;
+	rpl::variable<bool> _newYearMode = false;
+	rpl::variable<bool> _clickSoundsEnabled = false;
+	std::unordered_map<int64, int> _peerColorOverrides;
+	bool _localColorsWarnShown = false;
 	rpl::variable<bool> _filtersEnabled = false;
 	rpl::variable<bool> _filtersEnabledInChats = false;
 	rpl::variable<bool> _hideFromBlocked = false;

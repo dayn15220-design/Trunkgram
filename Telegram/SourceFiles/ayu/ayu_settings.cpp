@@ -13,6 +13,7 @@
 #include "ayu/features/streamer_mode/streamer_mode.h"
 #include "ayu/ui/ayu_logo.h"
 #include "core/application.h"
+#include "data/data_peer.h"
 #include "features/filters/filters_cache_controller.h"
 #include "features/translator/ayu_translator.h"
 #include "main/main_domain.h"
@@ -477,6 +478,41 @@ void AyuSettings::removeShadowBan(int64 id) {
 		FiltersCacheController::fireUpdate();
 		save();
 	}
+}
+
+void AyuSettings::setLocalPeerColorsEnabled(bool val) {
+	if (_localPeerColorsEnabled.current() == val) return;
+	_localPeerColorsEnabled = val;
+	save();
+}
+
+void AyuSettings::setPeerColorOverride(const int64 id, int index) {
+	_peerColorOverrides[id] = index;
+	save();
+}
+
+void AyuSettings::removePeerColorOverride(const int64 id) {
+	if (_peerColorOverrides.erase(id) > 0) {
+		save();
+	}
+}
+
+void AyuSettings::setLocalColorsWarnShown(bool val) {
+	if (_localColorsWarnShown == val) return;
+	_localColorsWarnShown = val;
+	save();
+}
+
+void AyuSettings::setNewYearMode(bool val) {
+	if (_newYearMode.current() == val) return;
+	_newYearMode = val;
+	save();
+}
+
+void AyuSettings::setClickSoundsEnabled(bool val) {
+	if (_clickSoundsEnabled.current() == val) return;
+	_clickSoundsEnabled = val;
+	save();
 }
 
 void AyuSettings::validate() {
@@ -1082,6 +1118,11 @@ void to_json(nlohmann::json &j, const AyuSettings &s) {
 		{"saveMessagesHistory", s._saveMessagesHistory.current()},
 		{"saveForBots", s._saveForBots.current()},
 		{"shadowBanIds", s._shadowBanIds},
+		{"localPeerColorsEnabled", s._localPeerColorsEnabled.current()},
+		{"peerColorOverrides", s._peerColorOverrides},
+		{"localColorsWarnShown", s._localColorsWarnShown},
+		{"newYearMode", s._newYearMode.current()},
+		{"clickSoundsEnabled", s._clickSoundsEnabled.current()},
 		{"filtersEnabled", s._filtersEnabled.current()},
 		{"filtersEnabledInChats", s._filtersEnabledInChats.current()},
 		{"hideFromBlocked", s._hideFromBlocked.current()},
@@ -1186,6 +1227,14 @@ void from_json(const nlohmann::json &j, AyuSettings &s) {
 	s._saveMessagesHistory = j.value("saveMessagesHistory", defaults._saveMessagesHistory.current());
 	s._saveForBots = j.value("saveForBots", defaults._saveForBots.current());
 	s._shadowBanIds = j.value("shadowBanIds", defaults._shadowBanIds);
+	s._localPeerColorsEnabled = j.value("localPeerColorsEnabled", defaults._localPeerColorsEnabled.current());
+	s._peerColorOverrides = j.value("peerColorOverrides", defaults._peerColorOverrides);
+	s._localColorsWarnShown = j.value("localColorsWarnShown", defaults._localColorsWarnShown);
+	s._newYearMode = j.value("newYearMode", defaults._newYearMode.current());
+	s._clickSoundsEnabled = j.value("clickSoundsEnabled", defaults._clickSoundsEnabled.current());
+	Data::ApplyLocalPeerColors(s._localPeerColorsEnabled.current()
+		? s._peerColorOverrides
+		: std::unordered_map<int64, int>{});
 	s._filtersEnabled = j.value("filtersEnabled", defaults._filtersEnabled.current());
 	s._filtersEnabledInChats = j.value("filtersEnabledInChats", defaults._filtersEnabledInChats.current());
 	s._hideFromBlocked = j.value("hideFromBlocked", defaults._hideFromBlocked.current());
