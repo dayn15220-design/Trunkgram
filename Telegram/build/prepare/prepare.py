@@ -781,8 +781,6 @@ winarm:
     SET "PATH=%LIBS_DIR%\\gas-preprocessor;%PATH%"
     echo armasm64 fails with 'syntax error in expression: tbnz x14, #4, 8f' as if this instruction is unknown/unsupported.
     git revert --no-edit d503bb0ccaf104b2f13da0f092e09cc9411b3297
-    python -c "p='include/compat/msvc/stdatomic.h';s=open(p).read();s=s.replace('#if !defined(__cplusplus) && defined(_MSC_VER)','#if defined(_MSC_VER) && !defined(__has_include_next)\n#define __has_include_next(x) 0\n#endif\n\n#if !defined(__cplusplus) && defined(_MSC_VER)',1);open(p,'w').write(s)"
-    echo DAV1D_HDR_PATCHED
 win:
     set FILE=cross-file.txt
     echo [binaries] > %FILE%
@@ -796,6 +794,8 @@ win:
     echo cpu = '%TARGET%' >> %FILE%
     echo endian = 'little' >> %FILE%
 
+    python -c "p='include/compat/msvc/stdatomic.h';s=open(p).read();s=s.replace('#if !defined(__cplusplus) && defined(_MSC_VER)','#if defined(_MSC_VER) && !defined(__has_include_next)\n#define __has_include_next(x) 0\n#endif\n\n#if !defined(__cplusplus) && defined(_MSC_VER)',1);open(p,'w').write(s)"
+    echo DAV1D_HDR_PATCHED
 depends:python/Scripts/activate.bat
     %THIRDPARTY_DIR%\\python\\Scripts\\activate.bat
 release:
@@ -853,6 +853,8 @@ win:
     echo cpu = '%TARGET%' >> %FILE%
     echo endian = 'little' >> %FILE%
 
+    python -c "p='include/compat/msvc/stdatomic.h';s=open(p).read();s=s.replace('#if !defined(__cplusplus) && defined(_MSC_VER)','#if defined(_MSC_VER) && !defined(__has_include_next)\n#define __has_include_next(x) 0\n#endif\n\n#if !defined(__cplusplus) && defined(_MSC_VER)',1);open(p,'w').write(s)"
+    echo DAV1D_HDR_PATCHED
 depends:python/Scripts/activate.bat
     %THIRDPARTY_DIR%\\python\\Scripts\\activate.bat
     meson setup --cross-file %FILE% --prefix %LIBS_DIR%/local --default-library=static --buildtype=debug -Db_vscrt=mtd builddir-debug
