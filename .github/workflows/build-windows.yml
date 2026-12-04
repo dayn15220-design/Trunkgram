@@ -8,9 +8,55 @@ on:
 jobs:
   build:
     runs-on: windows-latest
+    env:
+      MSYS: C:\tools\msys64
     steps:
-      - run: echo "job started OK"
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          path: tdesktop
       - name: install msys2
         run: choco install msys2 --no-progress -y
-      - name: check bash
-        run: C:\tools\msys64\usr\bin\bash.exe -lc "uname -a && pacman --version | head -1"
+      - name: submodules
+        run: C:\tools\msys64\usr\bin\bash.exe -lc "cd tdesktop && git submodule update --init --recursive --depth=1"
+      - name: deps
+        run: |
+          C:\tools\msys64\usr\bin\bash.exe -lc "pacman -Sy --noconfirm --needed --noprogressbar \
+            mingw-w64-x86_64-cmake \
+            mingw-w64-x86_64-ninja \
+            mingw-w64-x86_64-gcc \
+            mingw-w64-x86_64-qt6-base \
+            mingw-w64-x86_64-qt6-declarative \
+            mingw-w64-x86_64-qt6-tools \
+            mingw-w64-x86_64-qt6-5compat \
+            mingw-w64-x86_64-qt6-imageformats \
+            mingw-w64-x86_64-qt6-multimedia \
+            mingw-w64-x86_64-qt6-svg \
+            mingw-w64-x86_64-qt6-websockets \
+            mingw-w64-x86_64-qt6-translations \
+            mingw-w64-x86_64-ffmpeg \
+            mingw-w64-x86_64-openssl \
+            mingw-w64-x86_64-libjpeg-turbo \
+            mingw-w64-x86_64-libwebp \
+            mingw-w64-x86_64-openal \
+            mingw-w64-x86_64-opus \
+            mingw-w64-x86_64-libva"
+      - name: configure
+        run: |
+          C:\tools\msys64\usr\bin\bash.exe -lc "cd tdesktop && \
+            cmake -B out -S . -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -D TDESKTOP_API_ID=2040 \
+            -D TDESKTOP_API_HASH=b18441a1ff607e10a989891a5462e627 \
+            -D TDESKTOP_DISABLE_AUTOUPDATE=ON \
+            -D TDESKTOP_DISABLE_CRASH_REPORTS=ON"
+      - name: build
+        run: C:\tools\msys64\usr\bin\bash.exe -lc "cd tdesktop && cmake --build out --config Release -j $(nproc)"
+      - name: package
+        run: |
+          mkdir -Force tdesktop/package
+          Copy-Item tdesktop/out/Release/TrunkGram.exe tdesktop/package/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TrunkGram-win64
+          path: tdesktop/package
