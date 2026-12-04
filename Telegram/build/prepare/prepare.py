@@ -797,7 +797,7 @@ win:
     echo endian = 'little' >> %FILE%
 
 depends:python/Scripts/activate.bat
-    %THIRDPARTY_DIR%\python\Scripts\activate.bat
+    %THIRDPARTY_DIR%\\python\\Scripts\\activate.bat
 release:
     meson setup --cross-file %FILE% --prefix %LIBS_DIR%/local --default-library=static --buildtype=release -Denable_tools=false -Denable_tests=false -Db_vscrt=mt builddir-release
     meson compile -C builddir-release
