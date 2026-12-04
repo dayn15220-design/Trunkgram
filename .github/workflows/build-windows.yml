@@ -14,7 +14,10 @@ jobs:
           submodules: recursive
           path: tdesktop
       - name: install msys2
-        run: choco install msys2 --no-progress -y
+        run: |
+          choco install msys2 --no-progress -y
+          C:\tools\msys64\usr\bin\bash.exe -lc "pacman -Sy --noconfirm --needed --noprogressbar git make"
+          C:\tools\msys64\usr\bin\git.exe --version
       - name: submodules
         run: |
           $src = ($(C:\tools\msys64\usr\bin\cygpath.exe -u $env:GITHUB_WORKSPACE)).Trim()
