@@ -1,0 +1,22 @@
+[Desktop Entry]
+Name=TrunkGram
+Comment=TrunkGram - custom Telegram Desktop build based on AyuGram
+TryExec=TrunkGram
+Exec=env DESKTOPINTEGRATION=1 TrunkGram -- %U
+Icon=com.trunkgram.desktop
+Terminal=false
+StartupWMClass=TrunkGram
+Type=Application
+Categories=Chat;Network;InstantMessaging;Qt;
+MimeType=x-scheme-handler/tg;x-scheme-handler/tonsite;
+Keywords=tg;chat;im;messaging;messenger;sms;telegram;tdesktop;
+Actions=quit;
+DBusActivatable=true
+SingleMainWindow=true
+X-GNOME-UsesNotifications=true
+X-GNOME-SingleWindow=true
+
+[Desktop Action quit]
+Exec=TrunkGram -quit
+Name=Quit AyuGram
+Icon=application-exit

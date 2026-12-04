@@ -1,0 +1,43 @@
+name: build-windows
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: tdesktop
+      - name: install python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: prepare third party
+        run: tdesktop\Telegram\build\prepare\win.bat
+      - name: configure
+        run: tdesktop\Telegram\configure.bat x64 -D TDESKTOP_API_ID=2040 -D TDESKTOP_API_HASH=b18441a1ff607e10a989891a5462e627
+        working-directory: tdesktop\Telegram
+      - name: find vcvars
+        shell: cmd
+        run: |
+          for /f "usebackq tokens=*" %%i in (`"C:\Program Files (x86)\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set VSPATH=%%i
+          echo VSPATH=%VSPATH%
+          echo "%VSPATH%\VC\Auxiliary\Build\vcvars64.bat" > %GITHUB_ENV%
+      - name: build
+        shell: cmd
+        run: call "%VSPATH_VCVARS%" && msbuild tdesktop\out\Telegram.slnx /p:Configuration=Release /p:Platform=x64 /m
+      - name: package
+        shell: pwsh
+        run: |
+          New-Item -Force -Type Directory tdesktop\package
+          $exe = Resolve-Path tdesktop\out\Release\AyuGram.exe -ErrorAction SilentlyContinue
+          if (-not $exe) { $exe = Get-ChildItem tdesktop\out -Recurse -Filter AyuGram.exe | Select-Object -First 1 -ExpandProperty FullName }
+          Copy-Item $exe tdesktop\package\AyuGram.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TrunkGram-win64
+          path: tdesktop\package
