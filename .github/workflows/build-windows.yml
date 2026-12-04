@@ -6,9 +6,27 @@ on:
     tags: ["v*"]
 
 jobs:
-  smoke:
+  build:
     runs-on: windows-latest
+    defaults:
+      run:
+        shell: msys2 {0}
     steps:
-      - run: echo "job started OK"
-      - run: git --version
-      - run: echo "$env:PATH"
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          path: tdesktop
+      - uses: msys2-org/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          update: true
+          install: >-
+            git
+            make
+            mingw-w64-x86_64-cmake
+            mingw-w64-x86_64-ninja
+      - name: tool versions
+        run: |
+          cmake --version
+          ninja --version
+          g++ --version | head -1
