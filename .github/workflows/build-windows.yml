@@ -18,7 +18,11 @@ jobs:
       - name: install msys2
         run: choco install msys2 --no-progress -y
       - name: submodules
-        run: C:\tools\msys64\usr\bin\bash.exe -lc "cd tdesktop && git submodule update --init --recursive --depth=1"
+        run: |
+          C:\tools\msys64\usr\bin\bash.exe -lc "cd tdesktop && \
+            git submodule update --init --recursive --depth=1 --jobs 8 \
+            || echo SUBMODULE_PATH_LIST_BELOW; \
+            git submodule status | grep '^-' | awk '{print \$2}' || true"
       - name: deps
         run: |
           C:\tools\msys64\usr\bin\bash.exe -lc "pacman -Sy --noconfirm --needed --noprogressbar \
